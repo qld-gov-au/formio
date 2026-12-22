@@ -32,7 +32,7 @@
   },
   "devDependencies": {},
   "dependencies": {
-    "@formio/premium": "2.0.6",
+    "@formio/premium": "2.0.8",
     "moment": "^2.29.4"
   }
 }
