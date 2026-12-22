@@ -1,11 +1,11 @@
-import "../src/stories/stories.css";
-import "../src/sass/formio.form.stories.scss";
+import "../stories/stories.css";
+import "../../src/sass/formio.form.stories.scss";
 
-import storybookOptions from "../src/config/storybook.options";
-import * as components from "../src/components/index.dev";
-import { getComponents } from "../src/utils/getComponents";
-import templates from "../src/templates/index.dev";
-import providers from "../src/providers";
+import storybookOptions from "../../src/config/storybook.options";
+import * as components from "../../src/components/index.dev";
+import { getComponents } from "../../src/utils/getComponents";
+import templates from "../../src/templates/index.dev";
+import providers from "../../src/providers";
 
 Formio.use({
   components: getComponents(components),
@@ -39,6 +39,6 @@ const preview = {
     },
   },
 
-  tags: ["autodocs"]
+  tags: ["autodocs"],
 };
 export default preview;

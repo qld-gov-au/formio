@@ -95,13 +95,15 @@ jobs:
 
       - name: Build storybook 🔧
         run: | # build the Storybook files
+          cd docs
+          npm install
           npm run build-storybook
 
       - name: setup Package
         run: |
           ls -ltr
           mkdir -p ./target/docs
-          cp -r ./storybook-static ./target/docs
+          cp -r ./docs/storybook-static ./target/docs
           cp -r ./dist/* ./target/.
 
       - name: Extract branch name
