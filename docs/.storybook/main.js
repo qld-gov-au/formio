@@ -5,6 +5,8 @@ const CopyPlugin = require("copy-webpack-plugin");
 const config = {
   stories: [
     "../stories/Welcome.mdx",
+    "../stories/**/*.mdx",
+    "../stories/**/*.stories.@(js|jsx|ts|tsx)",
     "../../src/**/*.mdx",
     "../../src/**/*.stories.@(js|jsx|ts|tsx)",
   ],
