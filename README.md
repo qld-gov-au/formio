@@ -45,7 +45,7 @@ Storybook is the main development environment in this repository.
 - Before installing, make sure you are linking to nexus registry in your ~/.npmrc, ie. have these 2 lines in the file, please consult qol.development@smartservice.qld.gov.au for the auth code.
 
 ```
-registry=https://nexus.tools.services.qld.gov.au/nexus/repository/npm_all/
+registry=https://npm.tools.devops.developer.qld.gov.au/repository/npm-all/
 _auth="xxxxxx"
 ```
 
