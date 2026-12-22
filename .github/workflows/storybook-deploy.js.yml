@@ -36,13 +36,13 @@ jobs:
     name: Deploy with Node ${{ matrix.node }}
 #    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_branch }}
 
       - name: Cache node modules
         id: cache-npm
-        uses: actions/cache@v3
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
         env:
           cache-name: cache-node-modules
         with:
@@ -60,12 +60,21 @@ jobs:
         run: npm list
 
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce #v7.2.0
         with:
           node-version: ${{ matrix.node }}
           cache: 'npm'
-          always-auth: 'true'
-          registry-url: 'https://nexus.tools.services.qld.gov.au/nexus/repository/npm_all/'
+
+      - name: setup .npmrc
+        run: |
+          echo "" >> ~/.npmrc
+          echo "//npm.tools.devops.developer.qld.gov.au/repository/npm-all/:_auth=\"$NODE_AUTH_TOKEN\"" >> ~/.npmrc
+#          echo "//pkg.form.io/:_authToken=$NODE_FORMIO_AUTH_TOKEN" >> ~/.npmrc
+#          echo "@formio:registry=https://pkg.form.io" >> ~/.npmrc
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NEXUS_RM_READONLY_NODE_AUTH_TOKEN }}
+#          NODE_FORMIO_AUTH_TOKEN: ${{ secrets.FORMIO_READONLY_NODE_AUTH_TOKEN }}
+          
       - name: Install
         run: | # Install packages
           npm install --prefer-offline --no-audit --ignore-scripts

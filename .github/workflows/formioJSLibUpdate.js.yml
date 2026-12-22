@@ -19,7 +19,7 @@ jobs:
 
       - name: Cache node modules
         id: cache-npm
-        uses: actions/cache@v3
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
         env:
           cache-name: cache-node-modules
         with:
@@ -42,13 +42,24 @@ jobs:
           pwd
           ls -ltr
       - name: Use Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce #v7.2.0
         with:
           node-version: 18
           cache: 'npm'
           always-auth: 'true'
           cache-dependency-path: ./.github/workspace/formiojs/package-lock.json
-          registry-url: 'https://nexus.tools.services.qld.gov.au/nexus/repository/npm_all/'
+          registry-url: 'https://npm.tools.devops.developer.qld.gov.au/repository/npm-all/'
+
+      - name: setup .npmrc
+        run: |
+          echo "" >> ~/.npmrc
+          echo "//npm.tools.devops.developer.qld.gov.au/repository/npm-all/:_auth=\"$NODE_AUTH_TOKEN\"" >> ~/.npmrc
+          echo "//pkg.form.io/:_authToken=$NODE_FORMIO_AUTH_TOKEN" >> ~/.npmrc
+          echo "@formio:registry=https://pkg.form.io" >> ~/.npmrc
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NEXUS_RM_READONLY_NODE_AUTH_TOKEN }}
+          NODE_FORMIO_AUTH_TOKEN: ${{ secrets.FORMIO_READONLY_NODE_AUTH_TOKEN }}
+          
       - name: List versions
         working-directory: ./.github/workspace/formiojs
         run: | # List versions
