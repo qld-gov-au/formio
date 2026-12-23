@@ -69,41 +69,40 @@ jobs:
         run: |
           echo "" >> ~/.npmrc
           echo "//npm.tools.devops.developer.qld.gov.au/repository/npm-all/:_auth=\"$NODE_AUTH_TOKEN\"" >> ~/.npmrc
-#          echo "//pkg.form.io/:_authToken=$NODE_FORMIO_AUTH_TOKEN" >> ~/.npmrc
-#          echo "@formio:registry=https://pkg.form.io" >> ~/.npmrc
+          echo "//pkg.form.io/:_authToken=$NODE_FORMIO_AUTH_TOKEN" >> ~/.npmrc
+          echo "@formio:registry=https://pkg.form.io" >> ~/.npmrc
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NEXUS_RM_READONLY_NODE_AUTH_TOKEN }}
-#          NODE_FORMIO_AUTH_TOKEN: ${{ secrets.FORMIO_READONLY_NODE_AUTH_TOKEN }}
+          NODE_FORMIO_AUTH_TOKEN: ${{ secrets.FORMIO_READONLY_NODE_AUTH_TOKEN }}
           
       - name: Install
         run: | # Install packages
           npm install --prefer-offline --no-audit --ignore-scripts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NEXUSREADONLY2NPMTOKEN }}
 
       # `npm rebuild` will run all those post-install scripts for us.
       - name: rebuild and prepare
-        run: npm rebuild && npm run prepare --if-present
+        run: |
+          npm rebuild && npm run prepare --if-present
+          npm run build
+
+      # `npm rebuild` will run all those post-install scripts for us.
+      - name: rebuild and prepare
+        run: |
+          cd docs
+          npm install --prefer-offline --no-audit --ignore-scripts
+          npm rebuild && npm run prepare --if-present
 
       - name: Build 🔧
         run: | # build the Storybook files
+          cd docs
           npm run build-storybook
-#
-#      - name: Deploy 🚀
-#        uses: JamesIves/github-pages-deploy-action@v4
-#        with:
-#          token: ${{ secrets.GITHUB_TOKEN }}
-#          branch: gh-pages # The branch the action should deploy to.
-#          folder: storybook-static # The folder that the build-storybook script generates files.
-#          clean: true # Automatically remove deleted files from the deploy branch
-#          target-folder: / # The folder that we serve our Storybook files from
 
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d #v6.0.0
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf #v5.0.1
         with:
-          path: "./storybook-static"
+          path: "./docs/storybook-static"
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4.0.5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 #v5.0.1

@@ -2,6 +2,7 @@ module.exports = {
   "ignorePatterns": [
     "node_modules/",
     "dist/",
+    "docs/",
     "builder/",
     "!.storybook/",
     "storybook-static/",
@@ -16,11 +17,7 @@ module.exports = {
     "plugin:jest/recommended",
     "plugin:prettier/recommended",
     "plugin:storybook/recommended",
-    "plugin:mdx/recommended"
   ],
-  "settings": {
-    "mdx/code-blocks": true,
-  },
   "rules": {
     "prettier/prettier": ["error"],
     "import/no-extraneous-dependencies": [
@@ -29,7 +26,7 @@ module.exports = {
         "devDependencies": true
       }
     ],
-    "react/jsx-filename-extension": [2, { "extensions": [".js", ".jsx", ".ts", ".tsx", ".mdx"] }],
+    "react/jsx-filename-extension": [2, { "extensions": [".js", ".jsx", ".ts", ".tsx"] }],
     "no-console": ["warn", { "allow": ["warn", "error", "info", "debug"] }],
     "no-param-reassign": ["error", { "props": false }],
     "class-methods-use-this": 0,
@@ -52,15 +49,5 @@ module.exports = {
     "premium": true,
     "FormioLoader": true,
     "localStorage": true
-  },
-  "overrides": [
-    {
-      "files": ["*.mdx", "*.md"],
-      "extends": ["plugin:mdx/recommended", "plugin:mdx/overrides"],
-      "settings": {
-        "mdx/code-blocks": true,
-        "mdx/language-mapper": {}
-      }
-    }
-  ]
+  }
 }

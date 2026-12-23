@@ -1,4 +1,4 @@
-import * as FormioLoader from "../../helpers/FormioLoader";
+import * as FormioLoader from "../../../../src/helpers/FormioLoader";
 
 export function SimpleWizardRender() {
   window.customFormController = ({ form }) => {

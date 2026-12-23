@@ -4,9 +4,11 @@ const CopyPlugin = require("copy-webpack-plugin");
 /** @type { import('@storybook/html-webpack5').StorybookConfig } */
 const config = {
   stories: [
-    "../src/stories/Welcome.mdx",
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|ts|tsx)",
+    "../stories/Welcome.mdx",
+    "../stories/**/*.mdx",
+    "../stories/**/*.stories.@(js|jsx|ts|tsx)",
+    "../../src/**/*.mdx",
+    "../../src/**/*.stories.@(js|jsx|ts|tsx)",
   ],
   addons: [
     "@storybook/addon-links",
@@ -14,7 +16,7 @@ const config = {
     "@storybook/addon-themes",
     "@storybook/addon-mdx-gfm",
     "@storybook/addon-webpack5-compiler-babel",
-    "@chromatic-com/storybook"
+    "@chromatic-com/storybook",
   ],
   framework: {
     name: "@storybook/html-webpack5",
@@ -22,15 +24,15 @@ const config = {
   },
   staticDirs: [
     "static",
-    "../lib",
-    { from: "../src/stories/assets", to: "./assets" },
+    "../../lib",
+    { from: "../stories/assets", to: "./assets" },
   ],
   webpackFinal: async (configuration) => {
     // placeholder for custom webpack settings for storybook
     // config.externals = { ...config.externals, formiojs: "formiojs" };
     configuration.module.rules.push({
       test: /\.ejs$/i,
-      include: [path.resolve(__dirname, "../src")],
+      include: [path.resolve(__dirname, "../../src")],
       use: [
         {
           loader: "raw-loader",
@@ -56,7 +58,7 @@ const config = {
       new CopyPlugin({
         patterns: [
           {
-            from: path.resolve(__dirname, "../src/stories/assets"),
+            from: path.resolve(__dirname, "../stories/assets"),
           },
         ],
       }),

@@ -1,4 +1,4 @@
-import { indent } from "../../../../utils/indent";
+import { indent } from "../../../../utils";
 import {
   InitFormioInstance,
   // eslint-disable-next-line import/no-unresolved, import/extensions

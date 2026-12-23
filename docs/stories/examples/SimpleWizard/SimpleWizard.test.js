@@ -1,9 +1,9 @@
 import "@testing-library/jest-dom";
 import userEvent from "@testing-library/user-event";
 import { findByText } from "@testing-library/dom";
-import * as FormioLoader from "../../helpers/FormioLoader";
-import { formioRes } from "../../test/fixtures/simpleWizard";
-import { testWait } from "../../utils";
+import * as FormioLoader from "../../../../src/helpers/FormioLoader";
+import { formioRes } from "../../../../src/test/fixtures/simpleWizard";
+import { testWait } from "../../../../src/utils";
 
 // Functional test
 test("SimpleWizard is functional", async () => {
@@ -28,7 +28,7 @@ test("SimpleWizard is functional", async () => {
       changed = true;
       changedData = e.data;
     });
-    
+
     form.on("submitDone", (e) => {
       submitted = true;
       submittedData = e.data;
@@ -38,7 +38,7 @@ test("SimpleWizard is functional", async () => {
       console.info("Testing form submitError", e);
     });
   };
-  
+
   FormioLoader.initFormio();
   jest.spyOn(Formio, "makeRequest").mockResolvedValueOnce(formioRes);
 
@@ -86,7 +86,6 @@ test("SimpleWizard is functional", async () => {
   expect(page3).toBeVisible();
   /* End of: Page 2 tests */
 
-
   /* Page 3 tests */
   await testWait();
   await userEvent.click(page3);
@@ -111,7 +110,6 @@ test("SimpleWizard is functional", async () => {
   expect(changedData).toEqual(submissionData);
   /* End of: Page 3 tests */
 
-
   /* Form Submit tests  */
 
   // mock submission response
@@ -129,5 +127,4 @@ test("SimpleWizard is functional", async () => {
   expect(submittedData).toEqual(submissionData);
 
   /* End of: Form Submit tests  */
-
 });

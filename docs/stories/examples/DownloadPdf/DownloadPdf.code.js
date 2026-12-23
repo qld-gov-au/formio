@@ -1,4 +1,4 @@
-import { indent } from "../../utils";
+import { indent } from "../../../../src/utils";
 // eslint-disable-next-line import/no-unresolved, import/extensions
 import { DownloadPdfRender } from "!!./DownloadPdf";
 
